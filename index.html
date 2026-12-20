@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>우시크리뷰 제품 모음</title>
+  <style>
+    /*
+     * 3 things this page could be:
+     * 1. A bright paper catalog with pastel tags
+     * 2. A minimalist monochrome electronics showroom display with mint LED markers
+     * 3. A neon arcade scoreboard
+     * Chosen: #2 — Matte obsidian black (#09090B) showroom display with crisp white cards/type and electric mint (#00E6C3) index markers, matching the WOOOOCHIC channel identity.
+     */
+    :root {
+      --bg: #09090b;
+      --surface: #131317;
+      --surface-hover: #1a1a21;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-mint: rgba(0, 230, 195, 0.45);
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --mint: #00e6c3;
+      --mint-dim: rgba(0, 230, 195, 0.14);
+      --coupang: #38bdf8;
+      --ali: #fb923c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -60px, rgba(0, 230, 195, 0.22) 0%, rgba(0, 230, 195, 0.06) 36%, transparent 66%),
+        radial-gradient(circle at 92% 24%, rgba(255, 255, 255, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 8% 72%, rgba(0, 230, 195, 0.1) 0%, transparent 44%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .bg-deco {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 18px 14px 20px;
+      margin-bottom: 4px;
+      border-radius: 18px;
+      border: 1px solid rgba(0, 230, 195, 0.22);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(0, 230, 195, 0.14), transparent 72%),
+        linear-gradient(180deg, rgba(22, 22, 28, 0.88), rgba(13, 13, 17, 0.92));
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .logo {
+      width: min(210px, 58vw);
+      height: auto;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .subtitle span {
+      color: var(--mint);
+    }
+
+    .disclosure {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 auto;
+      max-width: 520px;
+    }
+
+    /* Search */
+    .search-box {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 14px 0 10px;
+    }
+
+    .search-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--mint);
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      height: 46px;
+      padding: 0 42px 0 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    #searchInput:focus {
+      border-color: var(--mint);
+    }
+
+    #searchInput::placeholder {
+      color: #71717a;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.show {
+      display: flex;
+    }
+
+    /* Category Chips */
+    .chips-wrap {
+      min-width: 0;
+      margin: 10px 0 4px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .chips-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--mint);
+      color: #09090b;
+      border-color: var(--mint);
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 2px 12px;
+    }
+
+    .status-row strong {
+      color: var(--mint);
+    }
+
+    /* Pinned / Promo */
+    .pinned-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .pinned-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .pinned-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-mint);
+      background: linear-gradient(135deg, rgba(0, 230, 195, 0.08), rgba(19, 19, 23, 0.95));
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 76px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(19, 19, 23, 0.88);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .item:active {
+      transform: scale(0.985);
+      background: var(--surface-hover);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      flex: 0 0 auto;
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #1b1b22;
+    }
+
+    .thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .num-badge {
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(9, 9, 11, 0.85);
+      border: 1px solid var(--border-mint);
+      color: var(--mint);
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .item-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .item-meta {
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .mall-tag {
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .mall-coupang {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--coupang);
+    }
+
+    .mall-ali {
+      background: rgba(251, 146, 60, 0.14);
+      color: var(--ali);
+    }
+
+    .new-tag {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--mint);
+      color: #09090b;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .arrow {
+      flex: 0 0 auto;
+      color: #71717a;
+      font-size: 16px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      display: none;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-deco" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 800 1200" preserveAspectRatio="none" fill="none">
+      <circle cx="680" cy="140" r="210" stroke="rgba(0,230,195,0.12)" stroke-width="1" />
+      <circle cx="680" cy="140" r="140" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="6 8" />
+      <circle cx="110" cy="780" r="240" stroke="rgba(0,230,195,0.09)" stroke-width="1" />
+      <path d="M-40 340 L840 190" stroke="rgba(0,230,195,0.08)" stroke-width="1" />
+      <path d="M-40 940 L840 760" stroke="rgba(255,255,255,0.045)" stroke-width="1" />
+    </svg>
+  </div>
+  <div class="wrap">
+    <header class="hero">
+      <img class="logo" src="logo.png" alt="WOOOOCHIC" />
+      <p class="subtitle"><span>우시크리뷰</span> · 직접 써보고 고른 솔직 리뷰 · 생활 꿀팁 · 꿀템</p>
+      <p class="disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </header>
+
+    <div class="search-box">
+      <div class="search-inner">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+        </svg>
+        <input id="searchInput" type="search" placeholder="제품명, 번호(예: 30), 키워드 검색..." autocomplete="off" />
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div class="chips-wrap" id="chipsWrap"></div>
+    </div>
+
+    <div class="pinned-grid" id="pinnedGrid">
+      <a class="pinned-card" href="https://link.coupang.com/re/AFPROMO11?lptag=AF2243823" target="_blank" rel="noopener">
+        <span>[27] 🎄 2026 크리스마스 선물마켓</span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="pinned-card" href="https://pickle.com/i/SQCZ39C9KPF3" target="_blank" rel="noopener">
+        <span>💚 피클(Pickle) AI 비서 초대장</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="status-row">
+      <span id="countText">전체 <strong>29</strong>개 제품</span>
+      <span>번호순 · 최신 제품 우선</span>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+    <div class="empty" id="emptyState">검색어에 맞는 제품이 없어요. 다른 키워드나 번호로 찾아보세요!</div>
+
+    <footer class="footer">
+      <a class="social-link" href="https://www.youtube.com/@woooochic" target="_blank" rel="noopener">▶ 유튜브 우시크리뷰</a>
+      <a class="social-link" href="https://www.instagram.com/woooochic/" target="_blank" rel="noopener">◎ 인스타 @woooochic</a>
+      <a class="social-link" href="https://woooochic.tistory.com" target="_blank" rel="noopener">✎ 블로그</a>
+    </footer>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { num: "30", cat: "촬영 장비", icon: "🧲", title: "지샵 맥세이프 넥마운트 거치대", mall: "쿠팡", url: "https://link.coupang.com/a/jAlyeogomW", isNew: true },
+      { num: "29", cat: "이동·차량", icon: "🔦", title: "탐사 스마트 자전거 전조등 (불빛감지)", mall: "쿠팡", url: "https://link.coupang.com/a/jAcW5j3vK8", isNew: true },
+      { num: "28", cat: "생활·건강", icon: "🔋", title: "로부 C36 초고속 양방향 충전기", mall: "쿠팡", url: "https://link.coupang.com/a/jzQ7xIk7bM", isNew: true },
+      { num: "26", cat: "생활·건강", icon: "☕", title: "쿠쿠 더크레마 라떼(밀크 스팀)", mall: "쿠팡", url: "https://link.coupang.com/a/jzs91tWvjU" },
+      { num: "25", cat: "겨울 방한", icon: "🧤", title: "방한토시 핸들커버", mall: "쿠팡", url: "https://link.coupang.com/a/juRm8i2bHU" },
+      { num: "24", cat: "반려어항", icon: "🔌", title: "헤이홈 스마트플러그", mall: "쿠팡", url: "https://link.coupang.com/a/jwe8FBxycm" },
+      { num: "23", cat: "반려어항", icon: "🌿", title: "수초집게", mall: "쿠팡", url: "https://link.coupang.com/a/jwe55CU6g0" },
+      { num: "22", cat: "반려어항", icon: "🪞", title: "모비딕 스크래퍼", mall: "쿠팡", url: "https://link.coupang.com/a/jwe2v8YsJV" },
+      { num: "21", cat: "반려어항", icon: "✂️", title: "모비딕 수초가위", mall: "쿠팡", url: "https://link.coupang.com/a/jweVtFgxoG" },
+      { num: "20", cat: "반려어항", icon: "🐠", title: "모비딕 초미니 사이펀", mall: "쿠팡", url: "https://link.coupang.com/a/jweShHM9Lw" },
+      { num: "19", cat: "디지털", icon: "🖱️", title: "로지텍 페블 M350S 무소음 마우스", mall: "쿠팡", url: "https://link.coupang.com/a/jtKeiAmqVE" },
+      { num: "18", cat: "디지털", icon: "💻", title: "HP 옴니북7 에어로 13 (990g 초경량)", mall: "쿠팡", url: "https://link.coupang.com/a/jtKgwqy1zE" },
+      { num: "17", cat: "생활·건강", icon: "🌿", title: "클럽맨 리저브 데킬라 티즈 애프터쉐이브", mall: "쿠팡", url: "https://link.coupang.com/a/jwdh3CQ23g" },
+      { num: "16", cat: "생활·건강", icon: "💧", title: "갸스비 프리쉐이브 로션", mall: "쿠팡", url: "https://link.coupang.com/a/jwdd5YO0L6" },
+      { num: "15", cat: "생활·건강", icon: "🪒", title: "파나소닉 람대쉬 팜인 쉐이버", mall: "쿠팡", url: "https://link.coupang.com/a/jwdcsGRy2K" },
+      { num: "14", cat: "생활·건강", icon: "💧", title: "스탠리 웰스프링 보틀 709ml", mall: "쿠팡", url: "https://link.coupang.com/a/jwd2sXbXZA" },
+      { num: "13", cat: "생활·건강", icon: "🥤", title: "스탠리 아이스플로우 플립스트로 887ml", mall: "쿠팡", url: "https://link.coupang.com/a/jwdPKIioWi" },
+      { num: "12", cat: "생활·건강", icon: "♻️", title: "스마트카라 스톤S 음식물처리기", mall: "쿠팡", url: "https://link.coupang.com/a/jtEOSvEuSO" },
+      { num: "10", cat: "생활·건강", icon: "🔋", title: "로부 C20PRO 스마트 배터리 충전기", mall: "쿠팡", url: "https://link.coupang.com/a/jtOGLw9Uke" },
+      { num: "09", cat: "생활·건강", icon: "☕", title: "쿠쿠 더크레마 전자동 커피머신", mall: "쿠팡", url: "https://link.coupang.com/a/juA1EC5q68" },
+      { num: "08", cat: "생활·건강", icon: "🧽", title: "로보락 다이애드 1세대 소모품 (호환)", mall: "알리", url: "https://s.click.aliexpress.com/e/_c2IiWQqH" },
+      { num: "07", cat: "생활·건강", icon: "🧹", title: "로보락 다이애드 프로 신형", mall: "쿠팡", url: "https://link.coupang.com/a/jv88lplw3E" },
+      { num: "06", cat: "촬영 장비", icon: "📱", title: "잇클릭 2.1m 스마트폰 거치대", mall: "쿠팡", url: "https://link.coupang.com/a/juHelLJes9" },
+      { num: "05", cat: "촬영 장비", icon: "🎥", title: "DJI 오즈모 액션 5 프로 어드벤처 콤보", mall: "쿠팡", url: "https://link.coupang.com/a/h5VA9ywKQu" },
+      { num: "04", cat: "이동·차량", icon: "📱", title: "락브로스 자전거 핸드폰 거치대", mall: "쿠팡", url: "https://link.coupang.com/a/juRs0Quw2u" },
+      { num: "03", cat: "이동·차량", icon: "🚲", title: "모토벨로 A10 프로 전기자전거 (3인승)", mall: "쿠팡", url: "https://link.coupang.com/a/juRqdn1xsa" },
+      { num: "02", cat: "낚시", icon: "🎣", title: "VANPES 4000번 스피닝 릴", mall: "알리", url: "https://s.click.aliexpress.com/e/_c3udLzFx" },
+      { num: "01", cat: "낚시", icon: "🎣", title: "블루인쇼어 972M 스피닝 로드", mall: "알리", url: "https://s.click.aliexpress.com/e/_c41xTwh3" }
+    ];
+
+    const CATEGORIES = ["전체", "생활·건강", "촬영 장비", "이동·차량", "낚시", "디지털", "반려어항", "겨울 방한"];
+    let activeCat = "전체";
+
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const chipsWrap = document.getElementById("chipsWrap");
+    const productGrid = document.getElementById("productGrid");
+    const countText = document.getElementById("countText");
+    const emptyState = document.getElementById("emptyState");
+    const pinnedGrid = document.getElementById("pinnedGrid");
+
+    function renderChips() {
+      chipsWrap.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (cat === activeCat ? " active" : "");
+        const cnt = cat === "전체" ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === cat).length;
+        btn.textContent = `${cat} (${cnt})`;
+        btn.addEventListener("click", () => {
+          activeCat = cat;
+          renderChips();
+          renderList();
+        });
+        chipsWrap.appendChild(btn);
+      });
+    }
+
+    function renderList() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearBtn.classList.toggle("show", q.length > 0);
+      pinnedGrid.style.display = (q.length > 0 || activeCat !== "전체") ? "none" : "grid";
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCat === "전체" || p.cat === activeCat;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const hay = `${p.num} ${p.title} ${p.cat} ${p.mall}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      countText.innerHTML = `검색 결과 <strong>${filtered.length}</strong>개`;
+      productGrid.innerHTML = "";
+      emptyState.style.display = filtered.length === 0 ? "block" : "none";
+
+      filtered.forEach(p => {
+        const a = document.createElement("a");
+        a.className = "item";
+        a.href = p.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+
+        const mallCls = p.mall === "알리" ? "mall-ali" : "mall-coupang";
+        const newBadge = p.isNew ? `<span class="new-tag">NEW</span>` : "";
+
+        a.innerHTML = `
+          <div class="thumb-wrap">
+            <img class="thumb" src="thumbs/${p.num}.jpg" alt="${p.title}" loading="lazy" />
+            <span class="num-badge">${p.num}</span>
+          </div>
+          <div class="item-body">
+            <div class="item-title">${p.title}</div>
+            <div class="item-meta">
+              <span>${p.icon} ${p.cat}</span>
+              <span class="mall-tag ${mallCls}">${p.mall}</span>
+              ${newBadge}
+            </div>
+          </div>
+          <span class="arrow">→</span>
+        `;
+        productGrid.appendChild(a);
+      });
+    }
+
+    searchInput.addEventListener("input", renderList);
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderList();
+      searchInput.focus();
+    });
+
+    renderChips();
+    renderList();
+  </script>
+</body>
+</html>
