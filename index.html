@@ -8,20 +8,25 @@
     /*
      * 3 things this page could be:
      * 1. A bright paper catalog with pastel tags
-     * 2. A minimalist monochrome electronics showroom display with mint LED markers
+     * 2. A minimalist monochrome electronics showroom display with neon index markers
      * 3. A neon arcade scoreboard
-     * Chosen: #2 — Matte obsidian black (#09090B) showroom display with crisp white cards/type and electric mint (#00E6C3) index markers, matching the WOOOOCHIC channel identity.
+     * Chosen: #2 — Jet black (#0A0A0A) showroom display with crisp white cards/type,
+     * neon rose (#FF2D95) index markers and cerulean blue (#00A5E1) point accents,
+     * matching the WOOOOCHIC channel identity.
      */
     :root {
-      --bg: #09090b;
-      --surface: #131317;
-      --surface-hover: #1a1a21;
+      --bg: #0a0a0a;
+      --surface: #131316;
+      --surface-hover: #1a1a20;
       --border: rgba(255, 255, 255, 0.1);
-      --border-mint: rgba(0, 230, 195, 0.45);
+      --border-rose: rgba(255, 45, 149, 0.45);
+      --border-blue: rgba(0, 165, 225, 0.42);
       --text: #f4f4f6;
       --muted: #a1a1aa;
-      --mint: #00e6c3;
-      --mint-dim: rgba(0, 230, 195, 0.14);
+      --rose: #ff2d95;
+      --rose-dim: rgba(255, 45, 149, 0.14);
+      --blue: #00a5e1;
+      --blue-dim: rgba(0, 165, 225, 0.14);
       --coupang: #38bdf8;
       --overseas: #fb923c;
     }
@@ -36,9 +41,9 @@
       padding: 0;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 50% -60px, rgba(0, 230, 195, 0.22) 0%, rgba(0, 230, 195, 0.06) 36%, transparent 66%),
-        radial-gradient(circle at 92% 24%, rgba(255, 255, 255, 0.06) 0%, transparent 40%),
-        radial-gradient(circle at 8% 72%, rgba(0, 230, 195, 0.1) 0%, transparent 44%),
+        radial-gradient(circle at 50% -60px, rgba(255, 45, 149, 0.2) 0%, rgba(255, 45, 149, 0.05) 36%, transparent 66%),
+        radial-gradient(circle at 92% 22%, rgba(0, 165, 225, 0.15) 0%, transparent 42%),
+        radial-gradient(circle at 8% 72%, rgba(255, 45, 149, 0.09) 0%, transparent 44%),
         linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
@@ -72,11 +77,12 @@
       padding: 18px 14px 20px;
       margin-bottom: 4px;
       border-radius: 18px;
-      border: 1px solid rgba(0, 230, 195, 0.22);
+      border: 1px solid rgba(255, 45, 149, 0.24);
       background:
-        radial-gradient(circle at 50% 0%, rgba(0, 230, 195, 0.14), transparent 72%),
-        linear-gradient(180deg, rgba(22, 22, 28, 0.88), rgba(13, 13, 17, 0.92));
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        radial-gradient(circle at 50% 0%, rgba(255, 45, 149, 0.14), transparent 72%),
+        radial-gradient(circle at 88% 118%, rgba(0, 165, 225, 0.12), transparent 60%),
+        linear-gradient(180deg, rgba(22, 22, 26, 0.9), rgba(12, 12, 14, 0.94));
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
 
     .logo {
@@ -94,7 +100,7 @@
     }
 
     .subtitle span {
-      color: var(--mint);
+      color: var(--rose);
     }
 
     .disclosure {
@@ -109,7 +115,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(9, 9, 11, 0.92);
+      background: rgba(10, 10, 10, 0.92);
       backdrop-filter: blur(10px);
       padding: 14px 0 10px;
     }
@@ -125,7 +131,7 @@
       left: 14px;
       width: 18px;
       height: 18px;
-      color: var(--mint);
+      color: var(--blue);
       pointer-events: none;
     }
 
@@ -144,7 +150,7 @@
     }
 
     #searchInput:focus {
-      border-color: var(--mint);
+      border-color: var(--blue);
     }
 
     #searchInput::placeholder {
@@ -205,9 +211,18 @@
     }
 
     .chip.active {
-      background: var(--mint);
-      color: #09090b;
-      border-color: var(--mint);
+      background: var(--rose);
+      color: #0a0a0a;
+      border-color: var(--rose);
+    }
+
+    .chip:hover {
+      border-color: rgba(255, 45, 149, 0.45);
+      color: var(--text);
+    }
+
+    .chip.active:hover {
+      color: #0a0a0a;
     }
 
     .status-row {
@@ -220,7 +235,7 @@
     }
 
     .status-row strong {
-      color: var(--mint);
+      color: var(--rose);
     }
 
     /* Pinned / Promo */
@@ -245,8 +260,8 @@
       min-height: 48px;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid var(--border-mint);
-      background: linear-gradient(135deg, rgba(0, 230, 195, 0.08), rgba(19, 19, 23, 0.95));
+      border: 1px solid var(--border-blue);
+      background: linear-gradient(135deg, rgba(0, 165, 225, 0.1), rgba(19, 19, 22, 0.95));
       color: var(--text);
       text-decoration: none;
       font-size: 14px;
@@ -274,10 +289,15 @@
       padding: 10px 12px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: rgba(19, 19, 23, 0.88);
+      background: rgba(19, 19, 22, 0.88);
       color: var(--text);
       text-decoration: none;
       transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .item:hover {
+      border-color: rgba(255, 45, 149, 0.4);
+      background: var(--surface-hover);
     }
 
     .item:active {
@@ -309,9 +329,9 @@
       top: 3px;
       padding: 1px 5px;
       border-radius: 5px;
-      background: rgba(9, 9, 11, 0.85);
-      border: 1px solid var(--border-mint);
-      color: var(--mint);
+      background: rgba(10, 10, 10, 0.85);
+      border: 1px solid var(--border-rose);
+      color: var(--rose);
       font-family: "JetBrains Mono", Pretendard, monospace;
       font-size: 10px;
       font-weight: 700;
@@ -359,8 +379,8 @@
     .new-tag {
       padding: 1px 6px;
       border-radius: 5px;
-      background: var(--mint);
-      color: #09090b;
+      background: var(--rose);
+      color: #0a0a0a;
       font-size: 10px;
       font-weight: 800;
     }
@@ -406,16 +426,20 @@
       align-items: center;
       gap: 6px;
     }
+
+    .social-link:hover {
+      border-color: rgba(255, 45, 149, 0.45);
+    }
   </style>
 </head>
 <body>
   <div class="bg-deco" aria-hidden="true">
     <svg width="100%" height="100%" viewBox="0 0 800 1200" preserveAspectRatio="none" fill="none">
-      <circle cx="680" cy="140" r="210" stroke="rgba(0,230,195,0.12)" stroke-width="1" />
+      <circle cx="680" cy="140" r="210" stroke="rgba(0,165,225,0.16)" stroke-width="1" />
       <circle cx="680" cy="140" r="140" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="6 8" />
-      <circle cx="110" cy="780" r="240" stroke="rgba(0,230,195,0.09)" stroke-width="1" />
-      <path d="M-40 340 L840 190" stroke="rgba(0,230,195,0.08)" stroke-width="1" />
-      <path d="M-40 940 L840 760" stroke="rgba(255,255,255,0.045)" stroke-width="1" />
+      <circle cx="110" cy="780" r="240" stroke="rgba(255,45,149,0.12)" stroke-width="1" />
+      <path d="M-40 340 L840 190" stroke="rgba(0,165,225,0.1)" stroke-width="1" />
+      <path d="M-40 940 L840 760" stroke="rgba(255,45,149,0.09)" stroke-width="1" />
     </svg>
   </div>
   <div class="wrap">
