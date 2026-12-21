@@ -23,7 +23,7 @@
       --mint: #00e6c3;
       --mint-dim: rgba(0, 230, 195, 0.14);
       --coupang: #38bdf8;
-      --ali: #fb923c;
+      --overseas: #fb923c;
     }
 
     * {
@@ -351,9 +351,9 @@
       color: var(--coupang);
     }
 
-    .mall-ali {
+    .mall-overseas {
       background: rgba(251, 146, 60, 0.14);
-      color: var(--ali);
+      color: var(--overseas);
     }
 
     .new-tag {
@@ -422,7 +422,7 @@
     <header class="hero">
       <img class="logo" src="logo.png" alt="WOOOOCHIC" />
       <p class="subtitle"><span>우시크리뷰</span> · 직접 써보고 고른 솔직 리뷰 · 생활 꿀팁 · 꿀템</p>
-      <p class="disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="disclosure">이 페이지는 쿠팡 파트너스 및 알리익스프레스 어필리에이트 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </header>
 
     <div class="search-box">
@@ -486,14 +486,14 @@
       { num: "12", cat: "생활·건강", icon: "♻️", title: "스마트카라 스톤S 음식물처리기", mall: "쿠팡", url: "https://link.coupang.com/a/jtEOSvEuSO" },
       { num: "10", cat: "생활·건강", icon: "🔋", title: "로부 C20PRO 스마트 배터리 충전기", mall: "쿠팡", url: "https://link.coupang.com/a/jtOGLw9Uke" },
       { num: "09", cat: "생활·건강", icon: "☕", title: "쿠쿠 더크레마 전자동 커피머신", mall: "쿠팡", url: "https://link.coupang.com/a/juA1EC5q68" },
-      { num: "08", cat: "생활·건강", icon: "🧽", title: "로보락 다이애드 1세대 소모품 (호환)", mall: "알리", url: "https://s.click.aliexpress.com/e/_c2IiWQqH" },
+      { num: "08", cat: "생활·건강", icon: "🧽", title: "로보락 다이애드 1세대 소모품 (호환)", mall: "해외직구", url: "https://s.click.aliexpress.com/e/_c2IiWQqH" },
       { num: "07", cat: "생활·건강", icon: "🧹", title: "로보락 다이애드 프로 신형", mall: "쿠팡", url: "https://link.coupang.com/a/jv88lplw3E" },
       { num: "06", cat: "촬영 장비", icon: "📱", title: "잇클릭 2.1m 스마트폰 거치대", mall: "쿠팡", url: "https://link.coupang.com/a/juHelLJes9" },
       { num: "05", cat: "촬영 장비", icon: "🎥", title: "DJI 오즈모 액션 5 프로 어드벤처 콤보", mall: "쿠팡", url: "https://link.coupang.com/a/h5VA9ywKQu" },
       { num: "04", cat: "이동·차량", icon: "📱", title: "락브로스 자전거 핸드폰 거치대", mall: "쿠팡", url: "https://link.coupang.com/a/juRs0Quw2u" },
       { num: "03", cat: "이동·차량", icon: "🚲", title: "모토벨로 A10 프로 전기자전거 (3인승)", mall: "쿠팡", url: "https://link.coupang.com/a/juRqdn1xsa" },
-      { num: "02", cat: "낚시", icon: "🎣", title: "VANPES 4000번 스피닝 릴", mall: "알리", url: "https://s.click.aliexpress.com/e/_c3udLzFx" },
-      { num: "01", cat: "낚시", icon: "🎣", title: "블루인쇼어 972M 스피닝 로드", mall: "알리", url: "https://s.click.aliexpress.com/e/_c41xTwh3" }
+      { num: "02", cat: "낚시", icon: "🎣", title: "VANPES 4000번 스피닝 릴", mall: "해외직구", url: "https://s.click.aliexpress.com/e/_c3udLzFx" },
+      { num: "01", cat: "낚시", icon: "🎣", title: "블루인쇼어 972M 스피닝 로드", mall: "해외직구", url: "https://s.click.aliexpress.com/e/_c41xTwh3" }
     ];
 
     const CATEGORIES = ["전체", "생활·건강", "촬영 장비", "이동·차량", "낚시", "디지털", "반려어항", "겨울 방한"];
@@ -548,7 +548,7 @@
         a.target = "_blank";
         a.rel = "noopener";
 
-        const mallCls = p.mall === "알리" ? "mall-ali" : "mall-coupang";
+        const mallCls = p.mall === "해외직구" ? "mall-overseas" : "mall-coupang";
         const newBadge = p.isNew ? `<span class="new-tag">NEW</span>` : "";
 
         a.innerHTML = `
