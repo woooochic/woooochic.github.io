@@ -473,7 +473,7 @@
     </div>
 
     <div class="status-row">
-      <span id="countText">전체 <strong>31</strong>개 제품</span>
+      <span id="countText">전체 <strong>32</strong>개 제품</span>
       <span>번호순 · 최신 제품 우선</span>
     </div>
 
@@ -489,6 +489,7 @@
 
   <script>
     const PRODUCTS = [
+      { num: "35", cat: "촬영 장비", icon: "💡", title: "울란지 VL49 미니포켓 LED 조명", mall: "쿠팡", url: "https://link.coupang.com/a/jKTjKszc3o", keywords: "미니조명", isNew: true },
       { num: "34", cat: "촬영 장비", icon: "🔆", title: "울란지 LM23 휴대용 마그네틱 부착형 스마트폰 조명 2세대", mall: "쿠팡", url: "https://link.coupang.com/a/jKNT2SveGy", isNew: true },
       { num: "33", cat: "촬영 장비", icon: "🤳", title: "울란지 SK21 오토 오픈 마그네틱 셀피 스틱", mall: "쿠팡", url: "https://link.coupang.com/a/jKNRT5h9q0", isNew: true },
       { num: "31", cat: "이동·차량", icon: "⚡", title: "차량용 정전기 방지 키링 (2개 1세트)", mall: "쿠팡", url: "https://link.coupang.com/a/jDnyp8LnBk", isNew: true },
@@ -559,7 +560,7 @@
         const matchCat = activeCat === "전체" || p.cat === activeCat;
         if (!matchCat) return false;
         if (!q) return true;
-        const hay = `${p.num} ${p.title} ${p.cat} ${p.mall}`.toLowerCase().replace(/\s+/g, "");
+        const hay = `${p.num} ${p.title} ${p.cat} ${p.mall} ${p.keywords || ""}`.toLowerCase().replace(/\s+/g, "");
         return hay.includes(q);
       });
 
