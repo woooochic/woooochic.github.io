@@ -473,7 +473,7 @@
     </div>
 
     <div class="status-row">
-      <span id="countText">전체 <strong>29</strong>개 제품</span>
+      <span id="countText">전체 <strong>31</strong>개 제품</span>
       <span>번호순 · 최신 제품 우선</span>
     </div>
 
@@ -489,6 +489,8 @@
 
   <script>
     const PRODUCTS = [
+      { num: "34", cat: "촬영 장비", icon: "🔆", title: "울란지 LM23 휴대용 마그네틱 부착형 스마트폰 조명 2세대", mall: "쿠팡", url: "https://link.coupang.com/a/jKNT2SveGy", isNew: true },
+      { num: "33", cat: "촬영 장비", icon: "🤳", title: "울란지 SK21 오토 오픈 마그네틱 셀피 스틱", mall: "쿠팡", url: "https://link.coupang.com/a/jKNRT5h9q0", isNew: true },
       { num: "31", cat: "이동·차량", icon: "⚡", title: "차량용 정전기 방지 키링 (2개 1세트)", mall: "쿠팡", url: "https://link.coupang.com/a/jDnyp8LnBk", isNew: true },
       { num: "30", cat: "촬영 장비", icon: "🧲", title: "지샵 맥세이프 넥마운트 거치대", mall: "쿠팡", url: "https://link.coupang.com/a/jAlyeogomW", isNew: true },
       { num: "29", cat: "이동·차량", icon: "🔦", title: "탐사 스마트 자전거 전조등 (불빛감지)", mall: "쿠팡", url: "https://link.coupang.com/a/jAcW5j3vK8", isNew: true },
@@ -549,7 +551,7 @@
     }
 
     function renderList() {
-      const q = searchInput.value.trim().toLowerCase();
+      const q = searchInput.value.trim().toLowerCase().replace(/\s+/g, "");
       clearBtn.classList.toggle("show", q.length > 0);
       pinnedGrid.style.display = (q.length > 0 || activeCat !== "전체") ? "none" : "grid";
 
@@ -557,7 +559,7 @@
         const matchCat = activeCat === "전체" || p.cat === activeCat;
         if (!matchCat) return false;
         if (!q) return true;
-        const hay = `${p.num} ${p.title} ${p.cat} ${p.mall}`.toLowerCase();
+        const hay = `${p.num} ${p.title} ${p.cat} ${p.mall}`.toLowerCase().replace(/\s+/g, "");
         return hay.includes(q);
       });
 
